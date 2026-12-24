@@ -1,7 +1,9 @@
 %{
     #include "entry.h"
     #include "storage.h"
-    long timestamp;
+    #include "mode/mode.h"
+    static long timestamp;
+
 %}
 %option nodefault
 %option noyywrap
@@ -11,3 +13,8 @@
 .*              { insert_entry((entry_t){ timestamp, yytext }); }
 \n              { ; }
 %%
+
+void bash_parse(void) {
+    bash_history_in = history_in;
+    bash_history_lex();
+}

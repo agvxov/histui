@@ -8,8 +8,13 @@ Do note that it does not replace the original history management.
 ## SYNOPSIS
 **histui** [ *GLOBAL-OPTIONS* ] *VERB* [ *OPTIONS*+ ]
 
+-m, --mode MODE
+: select the history parser; MODE is one of `bash` (default) or `fish`.
+The mode decides which history file format is parsed and which script `enable` prints.
+It must be given before the verb, and is accepted with every verb.
+
 --version
-: print version and quit.
+: print version and supported modes, then quit.
 
 --help
 : print help and quit.
@@ -18,6 +23,7 @@ Do note that it does not replace the original history management.
 Dump a Bash script to stdout which is meant to be sourced from a bashrc.
 
 It rebinds the default history keys, such as `UP` and `CTRL + r`.
+The script invokes `histui --mode MODE tui`, where MODE is the mode the script was printed for.
 
 ### tui
 Start the interactive interface.
@@ -74,5 +80,9 @@ For example, if you define it in your bashrc before histui is enable as: `histui
 ### HISTFILE
 As defined in the Bash manual.
 This variable must be exported so histui can figure out where you keep your history file.
+
+## NOTES
+If you override `HISTUICMD`, keep the `--mode` flag in it, e.g. `histui --mode fish --caseless`,
+otherwise the default mode (bash) is used regardless of the shell you are in.
 
 [//]: # (@BAKE kramdown-man $@ @STOP)

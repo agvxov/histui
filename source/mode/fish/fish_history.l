@@ -1,9 +1,10 @@
 %{
     #include "entry.h"
     #include "storage.h"
-    long timestamp;
+    #include "mode/mode.h"
+    static long timestamp;
 
-    char * deescape_backslash(char * s) {
+    static char * deescape_backslash(char * s) {
         /* NOTE: Fish always escapes user backslashes in its history file;
          *        that is, they always come in pairs, i.e. "\\".
          *       However, new lines are stored as
@@ -26,6 +27,7 @@
 
         return s;
     }
+
 %}
 %option nodefault
 %option noyywrap
@@ -44,3 +46,8 @@
 \x20{4}-\x20.*\n { ; } /* list elements belonging to `path:` ^^^ */
 \n { ; }
 %%
+
+void fish_parse(void) {
+    fish_history_in = history_in;
+    fish_history_lex();
+}

@@ -6,7 +6,7 @@
 
 #include "caret_notater.h"
 
-#include "shell.h"
+#include "mode/mode.h"
 
 /* I fucking hate readline.
  * Apparently the only way to set an initial value is using a hook.
@@ -36,11 +36,10 @@ bool do_redisplay     = true;
 static size_t entry_line_index      = 0;
 static size_t last_entry_line_index = 0;
 
-static char version_string[] =
+static const char app_version[] =
     #include "version.inc"
-    " - "
-    SHELL_NAME
 ;
+static char version_string[64];
 
 // Ncurses fun
 static WINDOW * main_window;
@@ -157,6 +156,7 @@ void tui_append_back(const entry_t entry) {
 
 static inline
 void init_windows() {
+    snprintf(version_string, sizeof version_string, "%s - %s", app_version, mode_label);
     entry_lines = LINES-3;
 
 	main_window    = newwin(LINES-1, COLS,       0, 0);

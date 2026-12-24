@@ -5,7 +5,7 @@
 #include <string.h>
 
 #include "argument_yy.tab.h"
-#include "shell.h"
+#include "mode/mode.h"
 
 bool is_expecting_argument = false;
 
@@ -13,20 +13,22 @@ static int yy_argc;
 static const char * const * yy_argv;
 static int yy_i;
 
-void version() {
+void version(void) {
     puts(
     # include "version.inc"
     );
+    print_supported_modes(stdout);
 }
 
 void usage(void) {
     puts(
-        "histui [options] <verb>\n"
+        "histui [-m | --mode MODE] <verb> ...\n"
         "\tOptions:\n"
-        "\t\t-v --version\n"
+        "\t\t-m --mode NAME : select the history parser (default: bash)\n"
+        "\t\t-v --version   : print version and supported modes\n"
         "\t\t-h --help\n"
         "\tVerbs:\n"
-        "\t\tenable            : print a " SHELL_NAME " script to enable histui in the current shell\n"
+        "\t\tenable            : print a script to enable histui in the current shell\n"
         "\t\ttui [tui-options] : run histui normally\n"
         "\t\t\t--caseless : ignore case while searching\n"
         "\t\t\t--fuzzy    : employ fuzzy searching\n"
@@ -34,7 +36,7 @@ void usage(void) {
 }
 
 void enable(void) {
-    puts(enable_string);
+    puts(enable_text);
 }
 
 /* Lexical analysis of a poor man.
@@ -58,6 +60,10 @@ int argument_yy_lex(void) {
         if (!strcmp(yy_argv[yy_i], "--version")
         ||  !strcmp(yy_argv[yy_i], "-v")) {
             YIELD(VERSION);
+        } else
+        if (!strcmp(yy_argv[yy_i], "--mode")
+        ||  !strcmp(yy_argv[yy_i], "-m")) {
+            YIELD(MODE);
         } else
         if (!strcmp(yy_argv[yy_i], "tui")) {
             YIELD(TUI);

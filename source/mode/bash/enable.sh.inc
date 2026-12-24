@@ -31,7 +31,7 @@ function _histui_run() {
 
     COMMANDFILE="${XDG_CACHE_HOME}/histui_command.txt"
     if ! [ -v HISTUICMD ]; then
-        HISTUICMD="histui tui"
+        HISTUICMD="histui --mode bash tui"
     fi
     HISTFILE=$HISTFILE ${HISTUICMD} --input "${READLINE_LINE}" 3> "${COMMANDFILE}"
     HISTUI_STATUS=$?

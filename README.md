@@ -18,11 +18,8 @@ Histui fulfills its UNIX-y purpose and fuck-all.
 For usage details consult the [manual](documentation/histui.1.md).
 
 ## Compatibility
-Histui currently supports Bash and Fish;
-and other shells could easily be added.
-As of now, a Histui binary supports a single shell:
-the one that was specified at compile time.
-This may change in the future.
+Histui currently supports Bash and Fish, selected at runtime with `--mode`.
+Other shells could easily be added.
 
 ## Installation
 After copying the project and cd-ing to it's root,
@@ -31,10 +28,6 @@ make
 ```
 should yield you a `histui` executable.
 Compile errors on Linux are a symptom of missing requirements.
-
-The shell supported by the binary can be specified
-by setting the `TARGET_SHELL` environment variable before compiling.
-Valid values are `bash` (default) and `fish`.
 
 ### Requirements to compile
 + C compiler

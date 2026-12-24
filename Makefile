@@ -5,16 +5,17 @@
 SOURCE.d := source/
 OBJECT.d := object/
 
-SOURCE := main.c cli.c tui.c storage.c
+SOURCE := main.c cli.c tui.c storage.c mode.c
 OBJECT := ${SOURCE}
 OBJECT := $(subst .c,.o,${OBJECT})
 
-GENSOURCE := argument_yy.tab.c
+GENSOURCE := argument_yy.tab.c bash_history.yy.c fish_history.yy.c
 
 vpath %.o ${OBJECT.d}
 vpath %.c ${SOURCE.d}
-vpath %.l ${SOURCE.d}/bash/
-vpath %.l ${SOURCE.d}/fish/
+vpath %.c ${SOURCE.d}mode/
+vpath %.l ${SOURCE.d}mode/bash/
+vpath %.l ${SOURCE.d}mode/fish/
 vpath %.y ${SOURCE.d}
 vpath %.yy.c ${OBJECT.d}
 vpath %.tab.c ${OBJECT.d}
@@ -35,22 +36,11 @@ else
   CFLAGS += -O3 -flto=auto
 endif
 
-TARGET_SHELL ?= bash
-
-ifeq (${TARGET_SHELL}, bash)
-    GENSOURCE += bash_history.yy.c
-else ifeq (${TARGET_SHELL}, fish)
-    GENSOURCE += fish_history.yy.c
-endif
-
-CPPFLAGS += -DSHELL=${TARGET_SHELL} -Isource/${TARGET_SHELL}
 CPPFLAGS += -Ilibrary -I${SOURCE.d} -I${OBJECT.d}
 LIBFLAGS := $$(pkgconf --cflags ncurses readline sqlite3)
 CFLAGS   += -std=c23 ${LIBFLAGS}
 CFLAGS   += -Wall -Wextra -Wpedantic 
 LDLIBS   += $$(pkgconf --libs ncurses readline sqlite3)
-
-OUT:=histui
 
 # --- Rule Section ---
 all: info ${OUT}
@@ -58,7 +48,6 @@ all: info ${OUT}
 info:
 	@echo Building Histui...
 	@echo Version: $$(cat source/version.inc)
-	@echo Target shell: ${TARGET_SHELL}
 	@echo --
 
 ${OUT}: ${GENSOURCE} ${OBJECT}

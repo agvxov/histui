@@ -1,8 +1,10 @@
 #include <locale.h>
 #include <pthread.h>
+#include <stdlib.h>
+#include <string.h>
 #include <sys/ioctl.h>
 #include <unistd.h>
-#include "shell.h"
+#include "mode/mode.h"
 #include "cli.h"
 #include "storage.h"
 #include "tui.h"
@@ -39,7 +41,7 @@ void init(void) {
         exit(1);
     }
 
-    history_lex();
+    parse_history();
 
     init_tui();
 }

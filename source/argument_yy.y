@@ -1,11 +1,13 @@
 %token HELP VERSION EXECUTE
 %token TUI ENABLE
-%token FUZZY CASELESS GROUP INPUT
+%token FUZZY CASELESS GROUP INPUT MODE
 %{
+    #include <stdio.h>
     #include <stdlib.h>
     #include "cli.h"
     #include "tui.h"
     #include "storage.h"
+    #include "mode/mode.h"
     extern bool do_execute;
     extern bool is_expecting_argument;
 %}
@@ -16,8 +18,21 @@ histui_args: global_args verb_and_args
     ;
 
 global_args: %empty
-    | HELP              { usage();   exit(0); }
-    | VERSION           { version(); exit(0); }
+    | global_args global_arg
+    ;
+
+global_arg: HELP            { usage();   exit(0); }
+    | VERSION               { version(); exit(0); }
+    | mode_flag ARGUMENT    {
+        if (select_mode_by_name($2)) {
+            fprintf(stderr, "Unknown mode '%s'.\n", $2);
+            print_supported_modes(stderr);
+            exit(2);
+        }
+    }
+    ;
+
+mode_flag: MODE { is_expecting_argument = true; }
     ;
 
 verb_and_args: ENABLE   { enable(); exit(0); }
