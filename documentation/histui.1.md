@@ -74,7 +74,7 @@ DEFAULT
 
 ### HISTUICMD
 The script output by enable will use this variable to invoke histui.
-For example, if you define it in your bashrc before histui is enable as: `histui --caseless`;
+For example, if you define it in your bashrc before histui is enabled as: `histui --caseless`;
 `CRTL + r` will always be case insensitive.
 
 ### HISTFILE

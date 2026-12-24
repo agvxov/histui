@@ -27,7 +27,7 @@ void init(void) {
             "You are probably trying to run Histui by hand, "
             "but it is supposed to be invoked by a wrapper script tailored to your shell "
             "(`histui enable`).\n"
-            "However, if you insist, you must export $HISTFILE\n.",
+            "However, if you insist, you must export $HISTFILE.\n",
             stderr
         );
         deinit();
@@ -77,17 +77,12 @@ void export_result(const char * const result) {
         ioctl(STDIN_FILENO, TIOCSTI, &newline);
     }
   #endif
-    /* Copy to a 3th pipe file descriptor which we can
-     *  scoop up from a file and copy with READLINE_LINE.
-     * XXX: if anyone knows a better method, please tell me
+    /* Copy result to a 3th file descriptor,
+     *  which is opened and scooped up by the invoker.
      */
-    int fd[2];
     int rc; // GCC is retarded and does not respect casting to void for its internal attribute
-    rc = pipe(fd);
     rc = write(3, result, strlen(result));
     (void)rc;
-    close(fd[0]);
-    close(fd[1]);
 }
 
 void * async_input([[maybe_unused]] void * arg) {

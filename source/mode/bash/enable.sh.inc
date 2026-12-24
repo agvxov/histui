@@ -6,7 +6,7 @@
 # She however uses readline.
 #
 # One problematic way to make readline obey would be to write a builtin plugin.
-# This strategy is discussed in detail at 'documentation/my-bash-plugin'.
+# This strategy is discussed in detail at 'documentation/my-bash-plugin.c'.
 #
 # Bash provides you with the builtin `bind` which is your intended way
 #  to communicate with readline.

@@ -53,7 +53,7 @@ int init_storage(void) {
         strcat(empty_query,    GROUP_SELECT);
     }
 
-    char * sql_mid[2][2] = {
+    const char * const sql_mid[2][2] = {
         {
             "WHERE data GLOB CONCAT('*', ?, '*') ",
             "WHERE data LIKE CONCAT('%', ?, '%') ",

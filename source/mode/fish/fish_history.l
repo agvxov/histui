@@ -42,9 +42,12 @@
 \x20\x20when:\x20[[:digit:]]+ {
     timestamp = strtoll(yytext+sizeof("  when: ")-1, NULL, 10);
 }
-\x20\x20paths:\n { ; } /* optional directive, unrelevant to us */
+\x20\x20paths:\n { ; } /* optional directive, irrelevant to us */
 \x20{4}-\x20.*\n { ; } /* list elements belonging to `path:` ^^^ */
 \n { ; }
+.  { ; } /* This should not be feasible unless someone corrupted the history file.
+            Regardless, crashing because of that is not a good idea.
+          */
 %%
 
 void fish_parse(void) {

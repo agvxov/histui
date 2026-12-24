@@ -5,7 +5,7 @@ Bash stores its history at `$HISTFILE`.
 It's reasonable to assume that we will only need to search `HISTSIZE`
 number of entries
 
-`shopt -s lithist` promises to store multiline commands with embeded newlines,
+`shopt -s lithist` promises to store multiline commands with embedded newlines,
 otherwise newlines are removed and the command is stored like that.
 However, when a new session is initialized, bash totally forgets
 which commands were the same 1 command with newlines
@@ -50,12 +50,12 @@ echo "ah"
 done
 ```
 
-+ comment on the second line is lost as it maches the regex of a time stamp
++ comment on the second line is lost as it matches the regex of a time stamp
 + the 2nd line comment *should* insert a fake timestamp, which works
 in a true interactive shell, but if you run this whole comment it itself
 gets a forged timestamp made by bash
-+ the 3th comment can never fake a timestamp because its always timestamped
++ the 3rd comment can never fake a timestamp because its always timestamped
 + the 1st for loop is stored as 1 line
 + the 2nd for loop is stored as 2 lines because newlines are always preserved in comments
-+ the 3th for loop is 3 lines becaise of lithist, they share the timestamp
++ the 3rd for loop is 3 lines because of lithist, they share the timestamp
 + the 4th for loop has an always working forged timestamp, inserted in the middle

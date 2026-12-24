@@ -6,7 +6,7 @@
 
 Histui that simply provides a fast TUI for your history.
 * It does not provide favourites
-([alternative solution](placeholder)),
+([alternative solution](https://github.com/agvxov/qckcmd)),
 * it does not attempt to manage your dotfiles
 ([alternative solution](https://www.gnu.org/software/stow/))
 * and it sure as hell does not replace your history storage while continuously syncing to a server
