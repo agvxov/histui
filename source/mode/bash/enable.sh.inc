@@ -29,7 +29,7 @@
 function _histui_run() {
     bind -x '"\e[8697~": _histui_patch_up'
 
-    COMMANDFILE="${XDG_CACHE_HOME}/histui_command.txt"
+    COMMANDFILE="${XDG_CACHE_HOME:-$HOME/.cache}/histui_command.txt"
     if ! [ -v HISTUICMD ]; then
         HISTUICMD="histui --mode bash tui"
     fi
