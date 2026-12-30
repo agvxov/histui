@@ -1,7 +1,7 @@
 function _histui_run;
     set -q XDG_CACHE_HOME;
     and set COMMANDFILE "$XDG_CACHE_HOME/histui_command.txt";
-    or set COMMANDFILE "$HOME/.cache/histui_command.txt"
+    or set COMMANDFILE "$HOME/.cache/histui_command.txt";
 
     if not set -q HISTUICMD;
         set -f HISTUICMD "histui" "--mode" "fish" "tui";
